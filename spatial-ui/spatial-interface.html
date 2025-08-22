@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEPAL Agricultural Intelligence - Spatial Analysis</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.css" />
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
+        .header {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+        }
+        
+        .container {
+            display: flex;
+            height: calc(100vh - 80px);
+        }
+        
+        .sidebar {
+            width: 300px;
+            background: #f8f9fa;
+            padding: 1rem;
+            overflow-y: auto;
+            border-right: 1px solid #dee2e6;
+        }
+        
+        .map-container {
+            flex: 1;
+            position: relative;
+        }
+        
+        #map {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .control-group {
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .control-group h3 {
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+        
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 0.25rem;
+            font-size: 0.9rem;
+        }
+        
+        .btn-primary { background: #3498db; color: white; }
+        .btn-success { background: #27ae60; color: white; }
+        .btn-warning { background: #f39c12; color: white; }
+        
+        .results-panel {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+            max-height: 200px;
+            overflow-y: auto;
+            display: none;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🌱 SEPAL Agricultural Intelligence</h1>
+        <p>Spatial Analysis & Satellite Data Visualization</p>
+    </div>
+    
+    <div class="container">
+        <div class="sidebar">
+            <div class="control-group">
+                <h3>📍 Area Selection</h3>
+                <p>Draw a polygon on the map to select your area of interest</p>
+                <button class="btn btn-primary" onclick="enableDrawing()">Draw Area</button>
+                <button class="btn btn-warning" onclick="clearDrawing()">Clear</button>
+            </div>
+            
+            <div class="control-group">
+                <h3>🛰️ Satellite Analysis</h3>
+                <button class="btn btn-success" onclick="analyzeNDVI()">NDVI Analysis</button>
+                <button class="btn btn-success" onclick="analyzeCropHealth()">Crop Health</button>
+                <button class="btn btn-success" onclick="analyzeYield()">Yield Prediction</button>
+            </div>
+            
+            <div class="control-group">
+                <h3>🌦️ Weather Intelligence</h3>
+                <button class="btn btn-primary" onclick="getWeatherData()">Current Weather</button>
+                <button class="btn btn-primary" onclick="getClimateData()">Climate Analysis</button>
+            </div>
+            
+            <div class="control-group">
+                <h3>🌍 Carbon Analysis</h3>
+                <button class="btn btn-success" onclick="analyzeCarbonSequestration()">Carbon Potential</button>
+            </div>
+            
+            <div class="control-group">
+                <h3>📊 Comprehensive</h3>
+                <button class="btn btn-warning" onclick="runComprehensiveAnalysis()">Full Analysis</button>
+            </div>
+        </div>
+        
+        <div class="map-container">
+            <div id="map"></div>
+            
+            <div class="results-panel" id="resultsPanel">
+                <h4>Analysis Results</h4>
+                <div id="resultsContent"></div>
+            </div>
+            
+            <div class="loading" id="loadingPanel">
+                <div class="spinner"></div>
+                <p>Running agricultural intelligence analysis...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.js"></script>
+    <script src="spatial-analysis.js"></script>
+</body>
+</html>

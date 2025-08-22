@@ -1,0 +1,114 @@
+# Gitpod configuration for SEPAL Agricultural Intelligence + Open WebUI Spatial
+image: gitpod/workspace-full:latest
+
+# Exposed ports
+ports:
+  - port: 3000
+    onOpen: open-preview
+    name: Open WebUI Frontend
+    description: Spatial analysis interface
+  - port: 8000
+    onOpen: notify
+    name: SEPAL FastAPI Backend
+    description: Agricultural intelligence API
+  - port: 8080
+    onOpen: ignore
+    name: Ollama Server
+    description: LLM backend
+
+# GitHub prebuilds
+github:
+  prebuilds:
+    master: true
+    branches: true
+    pullRequests: true
+
+# Startup tasks
+tasks:
+  - name: Install Dependencies
+    init: |
+      # Update system
+      sudo apt-get update
+      
+      # Install Python dependencies for SEPAL backend
+      pip3 install --upgrade pip
+      pip3 install fastapi uvicorn python-dotenv
+      pip3 install google-cloud-storage google-cloud-bigquery
+      pip3 install earthengine-api crewai
+      pip3 install pandas numpy geopy requests
+      
+      # Install Node.js dependencies (if we need to customize Open WebUI)
+      npm install -g pnpm
+      
+      echo "✅ Dependencies installed"
+
+  - name: Setup GCP Authentication
+    init: |
+      # Create service account key placeholder (user will need to add actual key)
+      mkdir -p ~/.config/gcloud
+      
+      # Copy environment configuration
+      if [ -f .env ]; then
+        echo "✅ Environment file found"
+      else
+        echo "⚠️  No .env file found - will use defaults"
+      fi
+      
+      echo "✅ GCP setup ready (add your service account key)"
+
+  - name: Start SEPAL Backend
+    command: |
+      echo "🚀 Starting SEPAL Agricultural Intelligence Backend..."
+      
+      # Wait for dependencies to be ready
+      sleep 5
+      
+      # Start FastAPI server
+      python3 main.py --mode server --host 0.0.0.0 --port 8000
+
+  - name: Setup Open WebUI
+    init: |
+      # Clone Open WebUI with spatial features
+      if [ ! -d "open-webui-spatial" ]; then
+        git clone https://github.com/open-webui/open-webui.git open-webui-spatial
+        cd open-webui-spatial
+        
+        # Install dependencies
+        pip3 install -r requirements.txt
+        
+        echo "✅ Open WebUI cloned and configured"
+      fi
+
+  - name: Start Open WebUI
+    command: |
+      echo "🌐 Starting Open WebUI with Spatial Features..."
+      
+      # Wait for other services
+      sleep 10
+      
+      cd open-webui-spatial
+      
+      # Set environment variables for spatial features
+      export ENABLE_SPATIAL_ANALYSIS=true
+      export SEPAL_BACKEND_URL=http://localhost:8000
+      export WEBUI_PORT=3000
+      
+      # Start Open WebUI
+      python3 -m open_webui --port 3000 --host 0.0.0.0
+
+# VS Code extensions
+vscode:
+  extensions:
+    - ms-python.python
+    - ms-python.flake8
+    - ms-vscode.vscode-json
+    - bradlc.vscode-tailwindcss
+    - ms-vscode.vscode-typescript-next
+    - esbenp.prettier-vscode
+    - ms-toolsai.jupyter
+
+# Environment variables
+env:
+  GITPOD_WORKSPACE: "true"
+  PYTHONPATH: "/workspace/sepal/modules/crew-ai-agents"
+  NODE_ENV: "development"

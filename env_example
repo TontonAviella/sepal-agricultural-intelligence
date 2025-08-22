@@ -1,0 +1,42 @@
+# Google Cloud Platform Configuration
+GCP_PROJECT_ID=your-project-id
+GCP_REGION=us-central1
+GCP_ZONE=us-central1-a
+
+# Earth Engine Configuration
+EE_PROJECT=your-project-id
+
+# Storage Configuration
+GCP_STORAGE_BUCKET=your-project-id-agricultural-data
+GCP_RESULTS_BUCKET=your-project-id-analysis-results
+GCP_CACHE_BUCKET=your-project-id-cache
+
+# BigQuery Configuration
+BIGQUERY_DATASET=agricultural_intelligence
+WEATHER_TABLE=weather_data
+SATELLITE_TABLE=satellite_data
+YIELD_TABLE=yield_predictions
+CARBON_TABLE=carbon_analysis
+
+# Service Account (optional - if using service account authentication)
+# GOOGLE_APPLICATION_CREDENTIALS=./service-account-key.json
+# GCP_SERVICE_ACCOUNT_EMAIL=your-service-account@your-project-id.iam.gserviceaccount.com
+# EE_SERVICE_ACCOUNT_KEY=./service-account-key.json
+
+# CrewAI and OpenAI Configuration
+OPENAI_API_KEY=your-openai-api-key
+ANTHROPIC_API_KEY=your-anthropic-api-key
+
+# Weather Data Sources
+NOAA_API_KEY=your-noaa-api-key
+ERA5_API_KEY=your-era5-api-key
+
+# Additional API Keys (if needed)
+USDA_API_KEY=your-usda-api-key
+WEATHER_API_KEY=your-weather-api-key
+
+# Application Settings
+DEBUG=False
+LOG_LEVEL=INFO
+MAX_CONCURRENT_AGENTS=5
+CACHE_TTL_MINUTES=60
